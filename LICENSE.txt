@@ -1,0 +1,21 @@
+SITESTORE COMMERCIAL PROPRIETARY LICENSE
+Copyright (c) 2026 SiteStore Official. All Rights Reserved.
+
+1. OWNERSHIP AND COPYRIGHT
+This software, including its compiled container images, database schemas, user interface designs, and documentation ("Software"), is proprietary intellectual property owned exclusively by SiteStore Official ("Licensor"). The Software is licensed, not sold.
+
+2. GRANT OF SINGLE-DOMAIN COMMERCIAL LICENSE
+Subject to full payment of applicable fees and active activation of an authorized cryptographic license key, Licensor grants the registered buyer ("Licensee") a limited, non-exclusive, non-transferable, revocable license to operate one (1) production instance of the Software strictly for Licensee's own single-brand retail store on the single registered primary domain and its designated admin subdomain.
+
+3. STRICT PROHIBITIONS (NO RESALE OR REDISTRIBUTION)
+Licensee is strictly prohibited from:
+a. Selling, reselling, sublicensing, renting, leasing, lending, sharing, or redistributing the Software or container images to any third party.
+b. Deploying or operating the Software on any domain, subdomain, or business entity not explicitly registered in Licensee's active License Key.
+c. Reverse engineering, decompiling, disassembling, bypassing, removing, or tampering with any domain-lock mechanism, license verification logic, or copyright notices.
+d. Using the Software to offer multi-tenant SaaS, white-label agency resale, or store-creation services to third parties without a separate written Agency License Agreement from Licensor.
+
+4. TERMINATION AND REMEDIES
+Any breach of these terms automatically terminates this license without refund. Upon termination, Licensee must immediately cease all use of the Software and destroy all copies in its possession. Unauthorized copying, distribution, or resale constitutes copyright infringement punishable under applicable intellectual property laws, including Law of the Republic of Indonesia No. 28 of 2014 on Copyright (UU Hak Cipta).
+
+5. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY
+Except as expressly agreed in a separate written maintenance agreement, the Software is provided "AS IS" without warranties of any kind. Licensor shall not be liable for indirect, incidental, consequential, or third-party service damages (including payment gateway, courier, or messaging provider outages).

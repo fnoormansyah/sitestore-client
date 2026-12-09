@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+dist/
+*.tar.gz
+*.sql
+*.sql.gz
+*.log

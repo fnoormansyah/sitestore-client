@@ -1,0 +1,167 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sitestore_postgres
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sitestore}
+      POSTGRES_USER: ${POSTGRES_USER:-sitestore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env}
+    volumes:
+      - sitestore_pg_data:/var/lib/postgresql/data
+    networks:
+      - sitestore_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sitestore} -d ${POSTGRES_DB:-sitestore}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: sitestore_redis
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?Isi REDIS_PASSWORD di file .env}"]
+    volumes:
+      - sitestore_redis_data:/data
+    networks:
+      - sitestore_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    image: ${SITESTORE_API_IMAGE:-ghcr.io/fnoormansyah/sitestore-api:latest}
+    container_name: sitestore_api
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 3003
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sitestore}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sitestore}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      STOREFRONT_PUBLIC_URL: ${STOREFRONT_PUBLIC_URL}
+      ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL}
+      LICENSE_KEY: ${LICENSE_KEY:?Isi LICENSE_KEY resmi di file .env}
+      DEFAULT_ADMIN_EMAIL: ${DEFAULT_ADMIN_EMAIL:-admin@toko-anda.com}
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:-GantiPasswordKuat123!}
+      FORCE_SECURE_COOKIES: ${FORCE_SECURE_COOKIES:-true}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      BITESHIP_API_KEY: ${BITESHIP_API_KEY:-}
+      BITESHIP_WEBHOOK_TOKEN: ${BITESHIP_WEBHOOK_TOKEN:-}
+    ports:
+      - "127.0.0.1:${API_LOCAL_PORT:-3003}:3003"
+    networks:
+      - sitestore_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3003/api/v1/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    image: ${SITESTORE_WEB_IMAGE:-ghcr.io/fnoormansyah/sitestore-web:latest}
+    container_name: sitestore_web
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3002
+      HOSTNAME: 0.0.0.0
+      INTERNAL_API_URL: http://api:3003
+      STOREFRONT_PUBLIC_URL: ${STOREFRONT_PUBLIC_URL}
+    ports:
+      - "127.0.0.1:${WEB_LOCAL_PORT:-3002}:3002"
+    networks:
+      - sitestore_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3002/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  admin:
+    image: ${SITESTORE_ADMIN_IMAGE:-ghcr.io/fnoormansyah/sitestore-admin:latest}
+    container_name: sitestore_admin
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HOSTNAME: 0.0.0.0
+      STOREFRONT_PUBLIC_URL: ${STOREFRONT_PUBLIC_URL}
+      ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL}
+    ports:
+      - "127.0.0.1:${ADMIN_LOCAL_PORT:-3001}:3001"
+    networks:
+      - sitestore_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: sitestore_proxy
+    profiles: ["proxy"]
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+      admin:
+        condition: service_healthy
+    environment:
+      STOREFRONT_DOMAIN: ${STOREFRONT_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
+      ACME_EMAIL: ${DEFAULT_ADMIN_EMAIL:-admin@toko-anda.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - sitestore_caddy_data:/data
+      - sitestore_caddy_config:/config
+    networks:
+      - sitestore_net
+
+volumes:
+  sitestore_pg_data:
+  sitestore_redis_data:
+  sitestore_caddy_data:
+  sitestore_caddy_config:
+
+networks:
+  sitestore_net:
+    driver: bridge
