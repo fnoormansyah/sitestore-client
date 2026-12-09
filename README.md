@@ -1,18 +1,18 @@
-# SiteStore Official - Platform Toko Online Mandiri Setara Marketplace
+# Monoko - Platform Toko Online Mandiri Setara Marketplace
 
 **Berhenti kehilangan 10% hingga 18% omzet setiap bulan untuk potongan biaya admin platform.**
 
-**SiteStore** adalah sistem website toko online resmi (*Single-Brand Store*) yang dirancang khusus untuk pemilik brand lokal, distributor, dan seller online di Indonesia. Pelanggan Anda mendapatkan pengalaman belanja secepat dan senyaman marketplace besar, sementara **100% keuntungan penjualan dan seluruh database pelanggan menjadi milik Anda sepenuhnya**.
+**Monoko** adalah sistem website toko online resmi (*Single-Brand Store*) yang dirancang khusus untuk pemilik brand lokal, distributor, dan seller online di Indonesia. Pelanggan Anda mendapatkan pengalaman belanja secepat dan senyaman marketplace besar, sementara **100% keuntungan penjualan dan seluruh database pelanggan menjadi milik Anda sepenuhnya**.
 
 > **Coba Langsung Live Demo Toko:** [https://store.digicod.web.id](https://store.digicod.web.id)
 
 ---
 
-## Mengapa Pemilik Brand Beralih ke SiteStore?
+## Mengapa Pemilik Brand Beralih ke Monoko?
 
-Banyak pembeli batal belanja di website toko biasa karena tampilannya kaku, lambat di layar HP, dan harus bertanya ongkos kirim secara manual lewat chat. SiteStore menghapus hambatan tersebut dengan alur belanja modern yang sudah akrab bagi pembeli Indonesia.
+Banyak pembeli batal belanja di website toko biasa karena tampilannya kaku, lambat di layar HP, dan harus bertanya ongkos kirim secara manual lewat chat. Monoko menghapus hambatan tersebut dengan alur belanja modern yang sudah akrab bagi pembeli Indonesia.
 
-| Perbandingan Bisnis | Jualan di Marketplace | Website Katalog WA Biasa | SiteStore Official |
+| Perbandingan Bisnis | Jualan di Marketplace | Website Katalog WA Biasa | Monoko |
 | :--- | :--- | :--- | :--- |
 | **Potongan Biaya Admin** | 10% - 18%+ per pesanan | 0% (rekap manual melelahkan) | **0% (Keuntungan Utuh)** |
 | **Kompetisi di Halaman Produk** | Penuh rekomendasi toko pesaing | Hanya produk Anda | **100% Fokus Produk Brand Anda** |
@@ -79,7 +79,7 @@ Banyak pembeli batal belanja di website toko biasa karena tampilannya kaku, lamb
 
 ---
 
-## Pilihan Paket Kepemilikan SiteStore
+## Pilihan Paket Kepemilikan Monoko
 
 1. **Paket Terima Beres (Server Terkelola):**
    Cocok bagi pemilik bisnis yang tidak ingin mengurus teknis server. Toko langsung aktif menggunakan domain resmi brand Anda, lengkap dengan pemeliharaan server.
@@ -90,7 +90,7 @@ Banyak pembeli batal belanja di website toko biasa karena tampilannya kaku, lamb
 
 ## Panduan Ringkas Aktivasi (Khusus Pemegang Lisensi VPS Mandiri)
 
-Repositori ini berisi paket konfigurasi resmi untuk menjalankan layanan SiteStore pada VPS Linux (Ubuntu/Debian minimal RAM 2 GB dengan Docker).
+Repositori ini berisi paket konfigurasi resmi untuk menjalankan layanan Monoko pada VPS Linux (Ubuntu/Debian minimal RAM 2 GB dengan Docker).
 
 ### Isi Paket Installer
 - `docker-compose.yml` : Pengatur layanan toko, Panel Admin, database, penyimpanan cepat, dan HTTPS otomatis.
@@ -102,8 +102,8 @@ Repositori ini berisi paket konfigurasi resmi untuk menjalankan layanan SiteStor
 ### Langkah Cepat Menjalankan di VPS
 1. Unduh paket installer ini ke VPS Anda:
    ```bash
-   git clone https://github.com/fnoormansyah/sitestore-client.git /opt/sitestore
-   cd /opt/sitestore
+   git clone https://github.com/fnoormansyah/sitestore-client.git /opt/monoko
+   cd /opt/monoko
    ```
 2. Salin lembar pengaturan lalu isi domain resmi toko beserta `LICENSE_KEY` yang Anda terima saat pembelian lisensi:
    ```bash

@@ -1,20 +1,20 @@
-# Ketentuan Lisensi Komersial & Serah Terima Klien SiteStore
+# Ketentuan Lisensi Komersial & Serah Terima Klien Monoko
 
-Dokumen ini merupakan perjanjian resmi penggunaan platform toko online mandiri **SiteStore** antara **Penyedia Sistem (Pemilik Hak Cipta)** dan **Klien (Pemegang Lisensi)**.
+Dokumen ini merupakan perjanjian resmi penggunaan platform toko online mandiri **Monoko** antara **Penyedia Sistem (Pemilik Hak Cipta)** dan **Klien (Pemegang Lisensi)**.
 
 ---
 
 ## Pasal 1: Cakupan Hak Pakai (1 Lisensi untuk 1 Toko Resmi)
 1. Setiap pembelian lisensi hanya berlaku untuk **1 (satu) merek toko resmi** pada **1 (satu) domain utama** dan **1 (satu) subdomain pengelola (Admin)** yang didaftarkan saat aktivasi.
-2. Klien membeli **hak pakai operasional** toko online, bukan membeli hak milik atas kode program atau rancangan sistem SiteStore.
+2. Klien membeli **hak pakai operasional** toko online, bukan membeli hak milik atas kode program atau rancangan sistem Monoko.
 3. Pemindahan domain toko di kemudian hari wajib melalui persetujuan dan penerbitan ulang Kunci Lisensi oleh Penyedia Sistem.
 
 ## Pasal 2: Larangan Penggandaan & Penjualan Ulang
 Klien beserta tim, karyawan, maupun pihak ketiga yang bekerja untuk Klien **dilarang keras**:
-1. Menyalin, menggandakan, membagikan, menyewakan, atau memperjualbelikan ulang sebagian maupun seluruh paket aplikasi SiteStore kepada pihak lain.
-2. Memasang atau menjalankan paket aplikasi SiteStore pada domain lain di luar domain resmi yang terdaftar pada Kunci Lisensi.
+1. Menyalin, menggandakan, membagikan, menyewakan, atau memperjualbelikan ulang sebagian maupun seluruh paket aplikasi Monoko kepada pihak lain.
+2. Memasang atau menjalankan paket aplikasi Monoko pada domain lain di luar domain resmi yang terdaftar pada Kunci Lisensi.
 3. Membongkar, memodifikasi, atau mematikan sistem pengunci lisensi domain serta perlindungan keamanan aplikasi.
-4. Membuka jasa pembuatan website toko online untuk pihak lain menggunakan sistem SiteStore tanpa lisensi kemitraan resmi tertulis.
+4. Membuka jasa pembuatan website toko online untuk pihak lain menggunakan sistem Monoko tanpa lisensi kemitraan resmi tertulis.
 
 ## Pasal 3: Dukungan & Layanan Pihak Ketiga
 1. Penyedia Sistem menjamin fungsi utama aplikasi berjalan sesuai panduan fitur pada saat serah terima.
@@ -38,7 +38,7 @@ Klien beserta tim, karyawan, maupun pihak ketiga yang bekerja untuk Klien **dila
 | **Jenis Paket & Masa Aktif** | Paket VPS Mandiri - Tahunan / Selamanya |
 | **Tanggal Serah Terima** | ............................................................ |
 
-Dengan mengaktifkan Kunci Lisensi SiteStore, Klien menyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan lisensi di atas.
+Dengan mengaktifkan Kunci Lisensi Monoko, Klien menyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan lisensi di atas.
 
 - **Penyedia Sistem:** ........................................
 - **Pemegang Lisensi (Klien):** ........................................

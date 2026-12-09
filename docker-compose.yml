@@ -1,35 +1,35 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: sitestore_postgres
+    container_name: monoko_postgres
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-sitestore}
-      POSTGRES_USER: ${POSTGRES_USER:-sitestore}
+      POSTGRES_DB: ${POSTGRES_DB:-monoko}
+      POSTGRES_USER: ${POSTGRES_USER:-monoko}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env}
     volumes:
-      - sitestore_pg_data:/var/lib/postgresql/data
+      - monoko_pg_data:/var/lib/postgresql/data
     networks:
-      - sitestore_net
+      - monoko_net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sitestore} -d ${POSTGRES_DB:-sitestore}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-monoko} -d ${POSTGRES_DB:-monoko}"]
       interval: 10s
       timeout: 5s
       retries: 10
 
   redis:
     image: redis:7-alpine
-    container_name: sitestore_redis
+    container_name: monoko_redis
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
     command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?Isi REDIS_PASSWORD di file .env}"]
     volumes:
-      - sitestore_redis_data:/data
+      - monoko_redis_data:/data
     networks:
-      - sitestore_net
+      - monoko_net
     healthcheck:
       test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
       interval: 10s
@@ -37,8 +37,8 @@ services:
       retries: 10
 
   api:
-    image: ${SITESTORE_API_IMAGE:-ghcr.io/fnoormansyah/sitestore-api:latest}
-    container_name: sitestore_api
+    image: ${MONOKO_API_IMAGE:-ghcr.io/fnoormansyah/monoko-api:latest}
+    container_name: monoko_api
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -51,7 +51,7 @@ services:
       NODE_ENV: production
       API_HOST: 0.0.0.0
       API_PORT: 3003
-      DATABASE_URL: postgresql://${POSTGRES_USER:-sitestore}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sitestore}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-monoko}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-monoko}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       STOREFRONT_PUBLIC_URL: ${STOREFRONT_PUBLIC_URL}
       ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL}
@@ -75,7 +75,7 @@ services:
     ports:
       - "127.0.0.1:${API_LOCAL_PORT:-3003}:3003"
     networks:
-      - sitestore_net
+      - monoko_net
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3003/api/v1/health || exit 1"]
       interval: 10s
@@ -83,8 +83,8 @@ services:
       retries: 10
 
   web:
-    image: ${SITESTORE_WEB_IMAGE:-ghcr.io/fnoormansyah/sitestore-web:latest}
-    container_name: sitestore_web
+    image: ${MONOKO_WEB_IMAGE:-ghcr.io/fnoormansyah/monoko-web:latest}
+    container_name: monoko_web
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -100,7 +100,7 @@ services:
     ports:
       - "127.0.0.1:${WEB_LOCAL_PORT:-3002}:3002"
     networks:
-      - sitestore_net
+      - monoko_net
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3002/ >/dev/null || exit 1"]
       interval: 15s
@@ -108,8 +108,8 @@ services:
       retries: 10
 
   admin:
-    image: ${SITESTORE_ADMIN_IMAGE:-ghcr.io/fnoormansyah/sitestore-admin:latest}
-    container_name: sitestore_admin
+    image: ${MONOKO_ADMIN_IMAGE:-ghcr.io/fnoormansyah/monoko-admin:latest}
+    container_name: monoko_admin
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -125,7 +125,7 @@ services:
     ports:
       - "127.0.0.1:${ADMIN_LOCAL_PORT:-3001}:3001"
     networks:
-      - sitestore_net
+      - monoko_net
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/ >/dev/null || exit 1"]
       interval: 15s
@@ -134,7 +134,7 @@ services:
 
   caddy:
     image: caddy:2-alpine
-    container_name: sitestore_proxy
+    container_name: monoko_proxy
     profiles: ["proxy"]
     restart: unless-stopped
     depends_on:
@@ -151,17 +151,17 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - sitestore_caddy_data:/data
-      - sitestore_caddy_config:/config
+      - monoko_caddy_data:/data
+      - monoko_caddy_config:/config
     networks:
-      - sitestore_net
+      - monoko_net
 
 volumes:
-  sitestore_pg_data:
-  sitestore_redis_data:
-  sitestore_caddy_data:
-  sitestore_caddy_config:
+  monoko_pg_data:
+  monoko_redis_data:
+  monoko_caddy_data:
+  monoko_caddy_config:
 
 networks:
-  sitestore_net:
+  monoko_net:
     driver: bridge

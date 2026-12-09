@@ -1,8 +1,8 @@
-SITESTORE COMMERCIAL PROPRIETARY LICENSE
-Copyright (c) 2026 SiteStore Official. All Rights Reserved.
+MONOKO COMMERCIAL PROPRIETARY LICENSE
+Copyright (c) 2026 Monoko. All Rights Reserved.
 
 1. OWNERSHIP AND COPYRIGHT
-This software, including its compiled container images, database schemas, user interface designs, and documentation ("Software"), is proprietary intellectual property owned exclusively by SiteStore Official ("Licensor"). The Software is licensed, not sold.
+This software, including its compiled container images, database schemas, user interface designs, and documentation ("Software"), is proprietary intellectual property owned exclusively by Monoko ("Licensor"). The Software is licensed, not sold.
 
 2. GRANT OF SINGLE-DOMAIN COMMERCIAL LICENSE
 Subject to full payment of applicable fees and active activation of an authorized cryptographic license key, Licensor grants the registered buyer ("Licensee") a limited, non-exclusive, non-transferable, revocable license to operate one (1) production instance of the Software strictly for Licensee's own single-brand retail store on the single registered primary domain and its designated admin subdomain.

@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 echo "=============================================================="
-echo "INSTALASI SERVER TOKO RESMI SITESTORE"
+echo "INSTALASI SERVER TOKO RESMI MONOKO"
 echo "=============================================================="
 
 if ! command -v docker >/dev/null 2>&1; then
@@ -38,11 +38,11 @@ if [ -z "${STOREFRONT_PUBLIC_URL:-}" ] || [[ "$STOREFRONT_PUBLIC_URL" == *"toko-
   exit 1
 fi
 
-if [ -f "sitestore-images.tar.gz" ]; then
-  echo "[1/3] Memuat paket aplikasi SiteStore dari sitestore-images.tar.gz..."
-  gzip -dc sitestore-images.tar.gz | docker load
+if [ -f "monoko-images.tar.gz" ]; then
+  echo "[1/3] Memuat paket aplikasi Monoko dari monoko-images.tar.gz..."
+  gzip -dc monoko-images.tar.gz | docker load
 else
-  echo "[1/3] Mengunduh paket aplikasi resmi SiteStore dari container registry..."
+  echo "[1/3] Mengunduh paket aplikasi resmi Monoko dari container registry..."
   if [ -n "${REGISTRY_TOKEN:-}" ]; then
     echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "${REGISTRY_USERNAME:-fnoormansyah}" --password-stdin
     docker compose pull api web admin
@@ -56,7 +56,7 @@ if [ "${ENABLE_BUILTIN_PROXY:-true}" = "true" ]; then
   echo "[2/3] Menyalakan seluruh layanan beserta SSL HTTPS otomatis (Caddy)..."
   docker compose --profile proxy up -d
 else
-  echo "[2/3] Menyalakan layanan inti SiteStore pada port lokal (mode Nginx eksternal)..."
+  echo "[2/3] Menyalakan layanan inti Monoko pada port lokal (mode Nginx eksternal)..."
   docker compose up -d
 fi
 
@@ -80,7 +80,7 @@ if [ "$READY" -ne 1 ]; then
 fi
 
 echo "=============================================================="
-echo "INSTALASI SITESTORE SELESAI"
+echo "INSTALASI MONOKO SELESAI"
 echo "Etalase Toko : ${STOREFRONT_PUBLIC_URL}"
 echo "Panel Admin  : ${ADMIN_PUBLIC_URL}"
 echo "Segera masuk ke Panel Admin dan ubah kata sandi awal Anda."
